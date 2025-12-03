@@ -3,238 +3,343 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Time Converter by Rinku</title>
+    <title>Time Converter Ultimate - Rinku</title>
+    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.43/moment-timezone-with-data.min.js"></script>
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;600&display=swap');
+
+        :root {
+            --primary: #00ff88;
+            --secondary: #00b8ff;
+            --accent: #ff00cc;
+            --bg: #090919;
+            --glass: rgba(30, 30, 45, 0.7);
+        }
 
         body {
             margin: 0;
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background: #090919;
+            background: var(--bg);
             font-family: 'Poppins', sans-serif;
             color: white;
-            overflow: hidden;
+            overflow-x: hidden;
         }
 
-        /* ব্যাকগ্রাউন্ড ইফেক্ট */
-        .glow {
+        /* অ্যানিমেটেড ব্যাকগ্রাউন্ড */
+        .orb {
             position: absolute;
-            width: 350px;
-            height: 350px;
-            background: radial-gradient(circle, rgba(255, 0, 150, 0.2) 0%, rgba(0,0,0,0) 70%);
             border-radius: 50%;
-            top: 5%;
-            left: 10%;
-            animation: float 8s infinite alternate;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s infinite alternate;
         }
-        .glow2 {
-            top: auto;
-            bottom: 5%;
-            left: auto;
-            right: 10%;
-            background: radial-gradient(circle, rgba(0, 200, 255, 0.2) 0%, rgba(0,0,0,0) 70%);
-        }
+        .orb-1 { width: 300px; height: 300px; background: var(--accent); top: -50px; left: -50px; }
+        .orb-2 { width: 400px; height: 400px; background: var(--secondary); bottom: -100px; right: -100px; animation-delay: -5s; }
 
         @keyframes float {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(40px, 40px); }
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
         }
 
+        /* মেইন কার্ড */
         .container {
-            background: rgba(30, 30, 45, 0.85);
-            backdrop-filter: blur(20px);
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
             padding: 2.5rem;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             width: 90%;
-            max-width: 400px;
-            box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+            max-width: 420px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
             position: relative;
-            z-index: 10;
         }
 
-        h2 {
+        /* হেডার */
+        .header {
             text-align: center;
-            color: #ff00cc;
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .header h2 {
+            margin: 0;
             font-family: 'Orbitron', sans-serif;
-            text-transform: uppercase;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
             letter-spacing: 2px;
-            font-size: 1.4rem;
+        }
+        .live-clock {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 5px;
         }
 
-        /* ইনপুট গ্রুপ */
-        .input-row {
+        /* ইনপুট সেকশন */
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-size: 0.85rem;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        .time-inputs {
             display: flex;
             gap: 10px;
             align-items: center;
         }
-
-        label {
-            display: block;
-            margin: 15px 0 5px;
-            font-size: 0.9rem;
-            color: #ccc;
-        }
-
-        /* ইনপুট ফিল্ড ডিজাইন */
-        input, select {
-            width: 100%;
-            padding: 14px;
-            background: #151520;
-            border: 1px solid #444;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 1.1rem;
-            outline: none;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            text-align: center;
-        }
         
-        select { text-align: left; }
-
-        input:focus, select:focus {
-            border-color: #ff00cc;
-            box-shadow: 0 0 10px rgba(255, 0, 204, 0.3);
-        }
-
-        button {
-            width: 100%;
-            margin-top: 30px;
-            padding: 15px;
-            background: linear-gradient(90deg, #ff00cc, #3333ff);
-            border: none;
-            border-radius: 10px;
-            color: white;
-            font-weight: bold;
-            font-size: 1.2rem;
+        /* ছোট বাটন (Set Now) */
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 5px;
+            color: var(--primary);
             cursor: pointer;
-            transition: 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            float: right;
+            margin-top: -25px;
         }
+        .btn-sm:hover { background: rgba(0, 255, 136, 0.2); }
 
-        button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 20px rgba(255, 0, 204, 0.5);
-        }
-
-        /* রেজাল্ট সেকশন */
-        .result-box {
-            margin-top: 30px;
+        /* সোয়াপ বাটন (Swap) */
+        .swap-container {
             text-align: center;
+            margin: 15px 0;
+            position: relative;
+            height: 20px;
+        }
+        .swap-btn {
+            background: var(--accent);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(255, 0, 204, 0.4);
+            transition: 0.3s;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .swap-btn:hover {
+            transform: translate(-50%, -50%) rotate(180deg);
+            background: #d900ad;
+        }
+
+        /* মেইন কনভার্ট বাটন */
+        .convert-btn {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(0, 184, 255, 0.3);
+            transition: 0.3s;
+        }
+        .convert-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 184, 255, 0.5);
+        }
+
+        /* রেজাল্ট বক্স */
+        .result-box {
+            margin-top: 25px;
             background: rgba(0, 0, 0, 0.4);
             padding: 20px;
-            border-radius: 12px;
+            border-radius: 15px;
+            text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.1);
             display: none;
+            position: relative;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .result-time {
             font-family: 'Orbitron', sans-serif;
-            font-size: 2.8rem;
-            font-weight: bold;
-            color: #00d2ff;
-            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
-            margin-bottom: 5px;
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+            margin: 5px 0;
         }
+        .result-date { color: #ddd; font-size: 0.9rem; }
+        .result-loc { color: var(--secondary); font-size: 0.8rem; margin-top: 5px; }
 
-        .result-date {
-            font-size: 1rem;
-            color: #e0e0e0;
-        }
-
-        .zone-info {
+        /* কপি বাটন */
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: transparent;
+            border: none;
             color: #aaa;
-            font-size: 0.8rem;
-            margin-top: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.2s;
         }
+        .copy-btn:hover { color: white; }
 
-        /* ডেভেলপার নাম (Credit Section) */
+        /* ক্রেডিট */
         .credit {
             margin-top: 25px;
             text-align: center;
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.5);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+            border-top: 1px solid rgba(255,255,255,0.1);
             padding-top: 15px;
         }
-        
-        .credit span {
-            color: #00ff88;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-shadow: 0 0 5px rgba(0, 255, 136, 0.4);
-        }
+        .credit span { color: var(--primary); font-weight: bold; letter-spacing: 1px; }
 
     </style>
 </head>
 <body>
 
-    <div class="glow"></div>
-    <div class="glow glow2"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
 
     <div class="container">
-        <h2>Time Converter</h2>
+        <div class="header">
+            <h2>Time Portal</h2>
+            <div class="live-clock" id="liveClock">Loading current time...</div>
+        </div>
 
-        <label>তারিখ (Date):</label>
+        <label>
+            Date
+            <button class="btn-sm" onclick="setNow()">Set Now</button>
+        </label>
         <input type="date" id="inputDate">
 
-        <label>সময় (Input: 24 Hour Format):</label>
-        <div class="input-row">
+        <label>Time (24h Format)</label>
+        <div class="time-inputs">
             <input type="number" id="inputHour" placeholder="17" min="0" max="23">
-            <span style="font-size: 2rem; font-weight: bold;">:</span>
+            <span style="font-size: 1.5rem; font-weight: bold;">:</span>
             <input type="number" id="inputMinute" placeholder="00" min="0" max="59">
         </div>
 
-        <label>কোন দেশের সময় (From):</label>
+        <label>From Location</label>
         <select id="fromZone">
             <option value="UTC" selected>UTC (Universal)</option>
-            <option value="Asia/Dhaka">Bangladesh</option>
-            <option value="America/New_York">New York</option>
-            <option value="Europe/London">London</option>
-            <option value="Asia/Dubai">Dubai</option>
-            <option value="Asia/Tokyo">Tokyo</option>
+            <option value="Asia/Dhaka">Bangladesh (Dhaka)</option>
+            <option value="America/New_York">New York (USA)</option>
+            <option value="Europe/London">London (UK)</option>
+            <option value="Asia/Dubai">Dubai (UAE)</option>
+            <option value="Asia/Tokyo">Tokyo (Japan)</option>
         </select>
 
-        <label>কনভার্ট হবে (To):</label>
+        <div class="swap-container">
+            <button class="swap-btn" onclick="swapZones()" title="Swap Locations">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+            </button>
+        </div>
+
+        <label>To Location</label>
         <select id="toZone">
-            <option value="Asia/Dhaka" selected>Bangladesh</option>
-            <option value="America/New_York">New York</option>
+            <option value="Asia/Dhaka" selected>Bangladesh (Dhaka)</option>
+            <option value="America/New_York">New York (USA)</option>
             <option value="UTC">UTC (Universal)</option>
-            <option value="Europe/London">London</option>
-            <option value="Asia/Dubai">Dubai</option>
-            <option value="Asia/Tokyo">Tokyo</option>
+            <option value="Europe/London">London (UK)</option>
+            <option value="Asia/Dubai">Dubai (UAE)</option>
+            <option value="Asia/Tokyo">Tokyo (Japan)</option>
         </select>
 
-        <button onclick="convertTime()">CONVERT NOW</button>
+        <button class="convert-btn" onclick="convertTime()">CONVERT TIME</button>
 
         <div id="resultBox" class="result-box">
+            <button class="copy-btn" onclick="copyResult()" title="Copy Result">
+                <i class="fa-regular fa-copy"></i>
+            </button>
             <div class="result-time" id="outputTime">--:--</div>
             <div class="result-date" id="outputDate">--</div>
-            <div class="zone-info" id="outputZone"></div>
+            <div class="result-loc" id="outputZone">--</div>
         </div>
 
         <div class="credit">
-            Developed by <span>Rinku</span>
+            Designed & Developed by <span>Rinku</span>
         </div>
     </div>
 
     <script>
+        // পেজ লোড হলে লাইভ ঘড়ি এবং ডিফল্ট ইনপুট সেট
         window.onload = function() {
+            setNow();
+            setInterval(updateLiveClock, 1000);
+        };
+
+        // বর্তমান সময় সেট করার ফাংশন
+        function setNow() {
             document.getElementById('inputDate').value = moment().format('YYYY-MM-DD');
             document.getElementById('inputHour').value = moment().format('HH');
             document.getElementById('inputMinute').value = moment().format('mm');
-        };
+        }
 
+        // লাইভ ঘড়ি আপডেট
+        function updateLiveClock() {
+            const now = moment().format('h:mm:ss A • DD MMM YYYY');
+            document.getElementById('liveClock').innerText = now;
+        }
+
+        // লোকেশন অদলবদল (Swap) করার ফাংশন
+        function swapZones() {
+            const fromSelect = document.getElementById('fromZone');
+            const toSelect = document.getElementById('toZone');
+            
+            const temp = fromSelect.value;
+            fromSelect.value = toSelect.value;
+            toSelect.value = temp;
+
+            // Swap করার পর যদি রেজাল্ট বক্স খোলা থাকে, তবে আবার কনভার্ট করবে
+            if(document.getElementById('resultBox').style.display === 'block') {
+                convertTime();
+            }
+        }
+
+        // কনভার্ট ফাংশন
         function convertTime() {
             const datePart = document.getElementById('inputDate').value;
             let hourPart = document.getElementById('inputHour').value;
@@ -243,27 +348,40 @@
             const fromZone = document.getElementById('fromZone').value;
             const toZone = document.getElementById('toZone').value;
 
+            // ভ্যালিডেশন
             if(hourPart.length === 1) hourPart = '0' + hourPart;
             if(minPart.length === 1) minPart = '0' + minPart;
 
             if (!datePart || hourPart === "" || minPart === "") {
-                alert("দয়া করে তারিখ এবং সময় সঠিকভাবে দিন!");
+                alert("Please enter valid date and time!");
                 return;
             }
 
+            // কনভার্শন লজিক
             const fullTimeStr = `${datePart} ${hourPart}:${minPart}`;
             const dateObj = moment.tz(fullTimeStr, 'YYYY-MM-DD HH:mm', fromZone);
-            
             const converted = dateObj.clone().tz(toZone);
 
-            // Output format: 12H with AM/PM
-            document.getElementById('outputTime').innerText = converted.format('hh:mm A'); 
+            // রেজাল্ট দেখানো (12h Format)
+            document.getElementById('outputTime').innerText = converted.format('hh:mm A');
             document.getElementById('outputDate').innerText = converted.format('DD MMMM, YYYY');
-            document.getElementById('outputZone').innerText = `Location: ${toZone}`;
-
+            document.getElementById('outputZone').innerText = `Converted to ${toZone}`;
+            
             document.getElementById('resultBox').style.display = 'block';
         }
-    </script>
 
+        // কপি করার ফাংশন
+        function copyResult() {
+            const time = document.getElementById('outputTime').innerText;
+            const date = document.getElementById('outputDate').innerText;
+            const loc = document.getElementById('outputZone').innerText;
+            
+            const textToCopy = `Time: ${time}\nDate: ${date}\n${loc}`;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                alert("Result copied to clipboard!");
+            });
+        }
+    </script>
 </body>
 </html>
